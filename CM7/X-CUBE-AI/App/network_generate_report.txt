@@ -1,0 +1,173 @@
+ST Edge AI Core v2.1.0-20194 329b0e98d
+Created date          : 2026-11-16 14:38:27
+Parameters            : generate --target stm32h7 --name network -m C:/Users/Acarcio/Downloads/object_classifier_rf.onnx --compression none --verbosity 1 --workspace C:/Users/Acarcio/AppData/Local/Temp/mxAI_workspace103904762329090016389537069512027230 --output C:/Users/Acarcio/.stm32cubemx/network_output
+
+Exec/report summary (generate)
+----------------------------------------------------------------------------------------------------------------
+model file         :   C:\Users\Acarcio\Downloads\object_classifier_rf.onnx                                     
+type               :   onnx                                                                                     
+c_name             :   network                                                                                  
+compression        :   none                                                                                     
+options            :   allocate-inputs, allocate-outputs                                                        
+optimization       :   balanced                                                                                 
+target/series      :   stm32h7                                                                                  
+workspace dir      :   C:\Users\Acarcio\AppData\Local\Temp\mxAI_workspace103904762329090016389537069512027230   
+output dir         :   C:\Users\Acarcio\.stm32cubemx\network_output                                             
+model_fmt          :   undefined                                                                                
+model_name         :   object_classifier_rf                                                                     
+model_hash         :   0xddc659e282919397032849b79f429f44                                                       
+params #           :   113,661 items (279.88 KiB)                                                               
+----------------------------------------------------------------------------------------------------------------
+input 1/1          :   'float_input', f32(1x1x15), 60 Bytes, activations                                        
+output 1/2         :   'label0', int32(1x1), 4 Bytes, activations                                               
+output 2/2         :   'output_probability', f32(1x1x5x2), 40 Bytes, activations                                
+outputs (total)    :   0 Bytes                                                                                  
+macc               :   260                                                                                      
+weights (ro)       :   286,604 B (279.89 KiB) (1 segment) / -168,040(-37.0%) vs float model                     
+activations (rw)   :   84 B (84 B) (1 segment) *                                                                
+ram (total)        :   84 B (84 B) = 84 + 0 + 0                                                                 
+----------------------------------------------------------------------------------------------------------------
+(*) 'input'/'output' buffers can be used from the activations buffer
+
+Model name - object_classifier_rf
+------ -------------------------------------------------------- ---------------- ----------------- ------ -------------- --- -------- ------------- ------------------------------- 
+m_id   layer (type,original)                                    oshape           param/size          macc   connected to   | c_size   c_macc        c_type                          
+------ -------------------------------------------------------- ---------------- ----------------- ------ -------------- --- -------- ------------- ------------------------------- 
+0      float_input (Input, )                                    [h:1,c:15]                                                 |                        
+------ -------------------------------------------------------- ---------------- ----------------- ------ -------------- --- -------- ------------- ------------------------------- 
+1      label (TreeEnsembleClassifier, TreeEnsembleClassifier)   [c:1][h:1,c:5]   113,656/286,596      260    float_input   |                        TreeEnsembleClassifier_[o][0]   
+------ -------------------------------------------------------- ---------------- ----------------- ------ -------------- --- -------- ------------- ------------------------------- 
+2      output_label (Cast, Cast)                                [c:1]                                   2          label   |          -2(-100.0%)   
+------ -------------------------------------------------------- ---------------- ----------------- ------ -------------- --- -------- ------------- ------------------------------- 
+3      output_probability (ZipMap, ZipMap)                      [h:1,w:5,c:2]    5/5                               label   |                        ZipMap_[o][1]                   
+------ -------------------------------------------------------- ---------------- ----------------- ------ -------------- --- -------- ------------- ------------------------------- 
+model/c-model: macc=262/260 -2(-0.8%) weights=286,601/286,604 +3(+0.0%) activations=--/84 io=--/0
+
+
+
+Generated C-graph summary
+------------------------------------------------------------------------------------------------------------------------
+model name            : object_classifier_rf
+c-name                : network
+c-node #              : 2
+c-array #             : 17
+activations size      : 84 (1 segment)
+weights size          : 286604 (1 segment)
+macc                  : 260
+inputs                : ['float_input_output']
+outputs               : ['label_output0', 'output_probability_output']
+
+C-Arrays (17)
+------ ------------------------------------- ------------- ------------------------- ------------- --------- 
+c_id   name (*_array)                        item/size     domain/mem-pool           c-type        comment   
+------ ------------------------------------- ------------- ------------------------- ------------- --------- 
+0      float_input_output                    15/60         activations/**default**   float         /input    
+1      label_base_values                     5/20          weights/weights           const float             
+2      label_branch_mode                     20/20         weights/weights           const u8                
+3      label_class_ids                       24710/49420   weights/weights           const u16               
+4      label_class_nodeids                   24710/49420   weights/weights           const u16               
+5      label_class_weights                   24710/98840   weights/weights           const float             
+6      label_classlabels_int64s              5/20          weights/weights           const s32               
+7      label_nb_class_by_estimator           20/40         weights/weights           const u16               
+8      label_nb_node_by_estimator            20/40         weights/weights           const u16               
+9      label_nodes_falsenodeids              9864/19728    weights/weights           const u16               
+10     label_nodes_featureids                9864/9864     weights/weights           const u8                
+11     label_nodes_truenodeids               9864/19728    weights/weights           const u16               
+12     label_nodes_values                    9864/39456    weights/weights           const float             
+13     label_output0                         1/4           activations/**default**   s32           /output   
+14     label_output1                         5/20          activations/**default**   float                   
+15     output_probability_classlabels_ints   5/5           weights/weights           const u8                
+16     output_probability_output             10/40         activations/**default**   float         /output   
+------ ------------------------------------- ------------- ------------------------- ------------- --------- 
+
+C-Layers (2)
+------ -------------------- ---- ------------------------- ------ -------- ---------------------------------------- ------------------- 
+c_id   name (*_layer)       id   layer_type                macc   rom      tensors                                  shape (array id)    
+------ -------------------- ---- ------------------------- ------ -------- ---------------------------------------- ------------------- 
+0      label                1    TreeEnsembleClassifier    260    286596   I: float_input_output                    f32(1x1x15) (0)     
+                                                                           W: label_branch_mode                     uint8(20) (2)       
+                                                                           W: label_nodes_featureids                uint8(9864) (10)    
+                                                                           W: label_nodes_values                    f32(9864) (12)      
+                                                                           W: label_nodes_truenodeids               uint16(9864) (11)   
+                                                                           W: label_nodes_falsenodeids              uint16(9864) (9)    
+                                                                           W: label_class_weights                   f32(24710) (5)      
+                                                                           W: label_nb_node_by_estimator            uint16(20) (8)      
+                                                                           W: label_class_nodeids                   uint16(24710) (4)   
+                                                                           W: label_nb_class_by_estimator           uint16(20) (7)      
+                                                                           W: label_classlabels_int64s              int32(5) (6)        
+                                                                           W: label_base_values                     f32(5) (1)          
+                                                                           W: label_class_ids                       uint16(24710) (3)   
+                                                                           O: label_output0                         int32(1x1) (13)     
+                                                                           O: label_output1                         f32(1x1x5) (14)     
+------ -------------------- ---- ------------------------- ------ -------- ---------------------------------------- ------------------- 
+1      output_probability   3    ZipMap                    0      5        I: label_output1                         f32(1x1x5) (14)     
+                                                                           W: output_probability_classlabels_ints   uint8(5) (15)       
+                                                                           O: output_probability_output             f32(1x1x5x2) (16)   
+------ -------------------- ---- ------------------------- ------ -------- ---------------------------------------- ------------------- 
+
+
+
+Number of operations per c-layer
+------- ------ -------------------------------- ----- ------------- 
+c_id    m_id   name (type)                        #op          type 
+------- ------ -------------------------------- ----- ------------- 
+0       1      label (TreeEnsembleClassifier)     260   smul_f32_s8 
+1       3      output_probability (ZipMap)          0   smul_f32_s8 
+------- ------ -------------------------------- ----- ------------- 
+total                                             260 
+
+Number of operation types
+---------------- ----- ----------- 
+operation type       #           % 
+---------------- ----- ----------- 
+smul_f32_s8        260      100.0% 
+
+Complexity report (model)
+------ -------------------- ------------------------- ------------------------- ------ 
+m_id   name                 c_macc                    c_rom                     c_id   
+------ -------------------- ------------------------- ------------------------- ------ 
+1      label                |||||||||||||||| 100.0%   |||||||||||||||| 100.0%   [0]    
+3      output_probability   |                  0.0%   |                  0.0%   [1]    
+------ -------------------- ------------------------- ------------------------- ------ 
+macc=260 weights=286,604 act=84 ram_io=0
+ 
+ Requested memory size by section - "stm32h7" target
+ ------------------------------ ------- --------- ------- ----- 
+ module                            text    rodata    data   bss 
+ ------------------------------ ------- --------- ------- ----- 
+ NetworkRuntime1010_CM7_GCC.a     5,552         0       0     0 
+ network.o                          684        16   1,768   172 
+ network_data.o                      48        16      88     0 
+ lib (toolchain)*                     0         0       0     0 
+ ------------------------------ ------- --------- ------- ----- 
+ RT total**                       6,284        32   1,856   172 
+ ------------------------------ ------- --------- ------- ----- 
+ weights                              0   286,608       0     0 
+ activations                          0         0       0    84 
+ io                                   0         0       0     0 
+ ------------------------------ ------- --------- ------- ----- 
+ TOTAL                            6,284   286,640   1,856   256 
+ ------------------------------ ------- --------- ------- ----- 
+ *  toolchain objects (libm/libgcc*)
+ ** RT AI runtime objects (kernels+infrastructure)
+  
+  Summary - "stm32h7" target
+  --------------------------------------------------
+               FLASH (ro)     %*   RAM (rw)       % 
+  --------------------------------------------------
+  RT total          8,172   2.8%      2,028   96.0% 
+  --------------------------------------------------
+  TOTAL           294,780             2,112         
+  --------------------------------------------------
+  *  rt/total
+
+
+Generated files (7)
+-------------------------------------------------------------------- 
+C:\Users\Acarcio\.stm32cubemx\network_output\network_data_params.h   
+C:\Users\Acarcio\.stm32cubemx\network_output\network_data_params.c   
+C:\Users\Acarcio\.stm32cubemx\network_output\network_data.h          
+C:\Users\Acarcio\.stm32cubemx\network_output\network_data.c          
+C:\Users\Acarcio\.stm32cubemx\network_output\network_config.h        
+C:\Users\Acarcio\.stm32cubemx\network_output\network.h               
+C:\Users\Acarcio\.stm32cubemx\network_output\network.c               

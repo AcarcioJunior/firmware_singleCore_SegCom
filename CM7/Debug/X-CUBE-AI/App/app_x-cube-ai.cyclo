@@ -1,0 +1,7 @@
+../X-CUBE-AI/App/app_x-cube-ai.c:106:13:ai_log_err	2
+../X-CUBE-AI/App/app_x-cube-ai.c:119:12:ai_boostrap	4
+../X-CUBE-AI/App/app_x-cube-ai.c:162:12:ai_run	2
+../X-CUBE-AI/App/app_x-cube-ai.c:179:5:acquire_and_process_data	1
+../X-CUBE-AI/App/app_x-cube-ai.c:191:5:post_process	1
+../X-CUBE-AI/App/app_x-cube-ai.c:206:6:MX_X_CUBE_AI_Init	1
+../X-CUBE-AI/App/app_x-cube-ai.c:215:6:MX_X_CUBE_AI_Process	8
